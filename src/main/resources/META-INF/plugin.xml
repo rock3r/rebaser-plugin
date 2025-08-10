@@ -1,0 +1,28 @@
+<idea-plugin>
+    <id>dev.sebastiano.rebaser</id>
+    <name>Rebaser</name>
+    <vendor url="https://sebastiano.dev">Sebastiano Poggi</vendor>
+
+    <description><![CDATA[A plugin for Git-based projects to automate rebasing on a specific branch.]]></description>
+
+    <dependencies>
+        <plugin id="com.intellij.modules.platform"/>
+        <plugin id="Git4Idea"/>
+        <module name="intellij.platform.jewel.foundation"/>
+        <module name="intellij.platform.jewel.ui"/>
+        <module name="intellij.platform.jewel.ideLafBridge"/>
+        <module name="intellij.libraries.compose.foundation.desktop"/>
+        <module name="intellij.libraries.skiko"/>
+    </dependencies>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <projectConfigurable
+                parentId="vcs.Git"
+                instance="dev.sebastiano.rebaser.settings.RebaserSettingsConfigurable"
+                displayName="Rebaser"/>
+    </extensions>
+
+    <actions>
+        <action class="dev.sebastiano.rebaser.RebaseOnBranchAction"/>
+    </actions>
+</idea-plugin>

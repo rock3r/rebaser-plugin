@@ -1,0 +1,9 @@
+[versions]
+# plugins
+intelliJPlatform = "2.7.1"
+kotlin = "2.2.0"  # aligned with IJP 252
+
+[plugins]
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+intelliJPlugin = { id = "org.jetbrains.intellij.platform", version.ref = "intelliJPlatform" }
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
